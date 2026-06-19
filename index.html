@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life List — Vocabulary 1 · Maria Azbel | English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #1a1714; --bg-warm: #2a2420; --bg-card: #332d27;
+            --text-cream: #f0e6d8; --text-muted: #b8a99a; --text-light: #d4c8b8;
+            --accent-wine: #8b3a4a; --accent-wine-hover: #a34858; --accent-wine-soft: rgba(139,58,74,0.15);
+            --accent-gold: #c4a265; --accent-gold-soft: rgba(196,162,101,0.12);
+            --accent-olive: #6b7c54; --accent-olive-soft: rgba(107,124,84,0.15);
+            --border: #4a403a; --border-light: rgba(74,64,58,0.4);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --success: #5a9a6b; --success-soft: rgba(90,154,107,0.15);
+            --error: #c45a5a; --error-soft: rgba(196,90,90,0.15);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); background: var(--bg-dark); color: var(--text-cream); line-height: 1.7; -webkit-font-smoothing: antialiased; font-size: 16px; }
+        button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+        /* HEADER */
+        .page-header { padding: 20px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto; }
+        .logo { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--text-cream); text-decoration: none; }
+        .logo span { color: var(--accent-gold); }
+        .lesson-badge { font-size: 0.75rem; color: var(--accent-gold); background: var(--accent-gold-soft); padding: 4px 12px; border-radius: 12px; font-weight: 500; letter-spacing: 0.03em; }
+        .btn-print { padding: 6px 14px; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; color: var(--text-muted); background: transparent; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+        .btn-print:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+
+        /* HERO */
+        .lesson-hero { max-width: 900px; margin: 0 auto; padding: 48px 24px 32px; }
+        .lesson-tag { display: inline-block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 12px; }
+        .lesson-title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+        .lesson-title em { color: var(--accent-gold); font-style: italic; }
+        .lesson-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; max-width: 620px; }
+        .lesson-timestamp { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 12px 20px; background: var(--bg-warm); border: 1px solid var(--border); border-radius: 8px; }
+        .timestamp-value { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.03em; line-height: 1; }
+
+        /* TABS */
+        .tabs-nav { max-width: 900px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border-light); -webkit-overflow-scrolling: touch; }
+        .tabs-nav::-webkit-scrollbar { display: none; }
+        .tab-btn { padding: 11px 16px; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; color: var(--text-muted); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color 0.2s, border-color 0.2s; margin-bottom: -1px; flex-shrink: 0; }
+        .tab-btn:hover { color: var(--text-cream); }
+        .tab-btn.active { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+
+        /* CONTENT */
+        .lesson-content { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+        .tab-panel { display: none; padding-top: 40px; }
+        .tab-panel.active { display: block; }
+
+        /* EXERCISE */
+        .exercise { margin-bottom: 40px; }
+        .exercise-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .exercise-number { width: 32px; height: 32px; background: var(--accent-wine); color: var(--text-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 600; flex-shrink: 0; }
+        .exercise-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; }
+        .exercise-instruction { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; padding-left: 44px; line-height: 1.6; }
+        .exercise-instruction em { color: var(--accent-gold); }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+
+        /* VOCAB CARDS */
+        .vocab-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .vocab-card { padding: 20px 24px; transition: border-color 0.3s; }
+        .vocab-card:hover { border-color: var(--accent-gold); }
+        .vocab-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+        .vocab-word { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--text-cream); }
+        .speak-btn { width: 32px; height: 32px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: border-color 0.2s; flex-shrink: 0; user-select: none; }
+        .speak-btn:hover { border-color: var(--accent-gold); }
+        .speak-btn.playing { border-color: var(--accent-wine); animation: pulse 0.6s ease-in-out infinite alternate; }
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+        .vocab-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .vocab-transcription { font-size: 0.82rem; color: var(--accent-gold); font-style: italic; }
+        .vocab-pos { font-size: 0.7rem; color: var(--text-muted); }
+        .vocab-translation { font-size: 0.88rem; color: var(--text-light); margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
+        .vocab-example { font-size: 0.84rem; color: var(--text-muted); font-style: italic; line-height: 1.6; }
+        .vocab-example b { color: var(--accent-gold); font-weight: 600; font-style: normal; }
+
+        /* MATCH */
+        .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .match-column-title { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+        .match-item { padding: 12px 16px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; }
+        .match-item:hover { border-color: var(--accent-gold); }
+        .match-item.selected { border-color: var(--accent-gold); background: var(--accent-gold-soft); }
+        .match-item.correct { border-color: var(--success); background: var(--success-soft); pointer-events: none; }
+        .match-item.wrong { border-color: var(--error); background: var(--error-soft); }
+        .match-label { width: 24px; height: 24px; background: var(--bg-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: var(--accent-gold); flex-shrink: 0; }
+        .match-text { color: var(--text-light); }
+
+        /* OPEN QUESTIONS */
+        .open-q-item { padding: 24px; }
+        .open-q-num { font-size: 0.7rem; font-weight: 600; color: var(--accent-wine); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+        .open-q-text { font-size: 0.95rem; color: var(--text-cream); margin-bottom: 16px; line-height: 1.6; }
+        .open-q-textarea { width: 100%; min-height: 70px; padding: 12px 16px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-cream); font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.7; resize: vertical; outline: none; transition: border-color 0.3s; }
+        .open-q-textarea:focus { border-color: var(--accent-gold); }
+        .open-q-textarea::placeholder { color: var(--border); }
+        .open-q-nav { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+        .q-dots { display: flex; gap: 5px; margin-bottom: 16px; }
+        .q-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+        .q-dot.done { background: var(--success); }
+        .q-dot.current { background: var(--accent-wine); }
+
+        /* FILL IN THE BLANKS */
+        .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding: 16px 20px; background: var(--bg-warm); border-radius: 8px; border: 1px solid var(--border-light); }
+        .word-chip { padding: 6px 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; font-size: 0.85rem; color: var(--text-light); cursor: pointer; transition: all 0.2s; user-select: none; }
+        .word-chip:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+        .word-chip.selected-chip { border-color: var(--accent-gold); background: var(--accent-gold-soft); color: var(--text-cream); }
+        .word-chip.used { opacity: 0.3; pointer-events: none; }
+        .fill-sentences-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .fill-sentence-row { padding: 12px 20px; font-size: 0.9rem; color: var(--text-light); line-height: 2; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .fill-sentence-row:last-child { border-bottom: none; }
+        .sent-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-right: 6px; flex-shrink: 0; }
+        .fill-blank { display: inline-flex; align-items: center; justify-content: center; min-width: 130px; padding: 3px 12px; border-bottom: 2px dashed var(--accent-gold); color: var(--accent-gold); font-weight: 500; cursor: pointer; transition: all 0.2s; margin: 0 4px; border-radius: 4px 4px 0 0; }
+        .fill-blank:empty::after { content: '________'; color: var(--border); }
+        .fill-blank.filled { border-bottom-style: solid; background: var(--accent-gold-soft); }
+        .fill-blank.correct-blank { border-bottom-color: var(--success); background: var(--success-soft); color: var(--success); }
+        .fill-blank.wrong-blank { border-bottom-color: var(--error); background: var(--error-soft); color: var(--error); }
+
+        /* TRANSFORM */
+        .vocab-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding: 14px 18px; background: var(--bg-warm); border-radius: 8px; border: 1px solid var(--border-light); }
+        .vocab-bank-chip { padding: 5px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; font-size: 0.82rem; color: var(--accent-gold); font-style: italic; }
+        .transform-list { display: flex; flex-direction: column; }
+        .transform-row { padding: 14px 20px; border-bottom: 1px solid var(--border-light); }
+        .transform-row:last-child { border-bottom: none; }
+        .transform-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-bottom: 4px; }
+        .transform-original { font-size: 0.88rem; color: var(--text-muted); font-style: italic; margin-bottom: 8px; line-height: 1.55; }
+        .text-input { width: 100%; padding: 9px 14px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-cream); font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.6; outline: none; transition: border-color 0.3s; }
+        .text-input:focus { border-color: var(--accent-gold); }
+        .text-input::placeholder { color: var(--border); }
+        .text-input.correct-i { border-color: var(--success); background: var(--success-soft); }
+        .text-input.wrong-i { border-color: var(--error); background: var(--error-soft); }
+        .hint-reveal { font-size: 0.78rem; color: var(--text-muted); font-style: italic; display: none; margin-top: 5px; }
+        .hint-reveal.show { display: block; }
+
+        /* AGREE/DISAGREE */
+        .agree-list { display: flex; flex-direction: column; gap: 12px; }
+        .agree-item { padding: 20px 24px; }
+        .agree-num { font-size: 0.7rem; font-weight: 600; color: var(--accent-wine); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+        .agree-statement { font-size: 0.92rem; color: var(--text-cream); margin-bottom: 12px; line-height: 1.65; }
+        .agree-statement b { color: var(--accent-gold); font-weight: 600; }
+        .agree-options { display: flex; gap: 8px; margin-bottom: 10px; }
+        .agree-opt-btn { padding: 7px 18px; border-radius: 20px; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-muted); }
+        .agree-opt-btn:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+        .agree-opt-btn.chosen { border-color: var(--accent-gold); background: var(--accent-gold-soft); color: var(--text-cream); }
+        .open-q-textarea.sm { min-height: 55px; }
+
+        /* PREPOSITIONS */
+        .prep-list { display: flex; flex-direction: column; }
+        .prep-row { padding: 12px 20px; border-bottom: 1px solid var(--border-light); font-size: 0.9rem; color: var(--text-light); line-height: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .prep-row:last-child { border-bottom: none; }
+        .prep-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-right: 6px; flex-shrink: 0; min-width: 20px; }
+        .prep-blank { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; padding: 2px 0; border-bottom: 2px dashed var(--accent-gold); margin: 0 3px; }
+        .prep-blank input { background: transparent; border: none; outline: none; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500; color: var(--accent-gold); text-align: center; width: 64px; padding: 0 6px; }
+        .prep-blank input::placeholder { color: var(--border); }
+        .prep-blank.correct-p { border-bottom-style: solid; border-bottom-color: var(--success); }
+        .prep-blank.correct-p input { color: var(--success); }
+        .prep-blank.wrong-p { border-bottom-style: solid; border-bottom-color: var(--error); }
+        .prep-blank.wrong-p input { color: var(--error); }
+
+        /* COMPLETE SENTENCES */
+        .complete-list { display: flex; flex-direction: column; }
+        .complete-row { padding: 14px 20px; border-bottom: 1px solid var(--border-light); }
+        .complete-row:last-child { border-bottom: none; }
+        .complete-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-bottom: 4px; }
+        .complete-prompt { font-size: 0.88rem; color: var(--text-light); margin-bottom: 8px; line-height: 1.55; }
+        .complete-prompt b { color: var(--accent-gold); font-weight: 600; }
+
+        /* DO YOU REMEMBER — match */
+        .remember-match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* FLIP CARDS */
+        .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+        @media (min-width: 600px) { .flip-grid { grid-template-columns: repeat(5, 1fr); } }
+        .flip-hint { font-size: 0.68rem; color: var(--text-muted); text-align: center; margin-bottom: 16px; }
+        .flip-card { height: 100px; cursor: pointer; perspective: 800px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; inset: 0; border-radius: 8px; border: 1px solid var(--border); backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 12px; text-align: center; }
+        .flip-front { background: var(--bg-card); }
+        .flip-back { background: var(--bg-warm); transform: rotateY(180deg); }
+        .flip-front-word { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 700; color: var(--text-cream); margin-bottom: 3px; line-height: 1.2; }
+        .flip-front-ipa { font-size: 0.68rem; color: var(--accent-gold); font-style: italic; }
+        .flip-back-ru { font-size: 0.76rem; color: var(--text-light); margin-bottom: 3px; }
+        .flip-back-ex { font-size: 0.66rem; color: var(--text-muted); font-style: italic; line-height: 1.35; }
+        .flip-back-ex b { color: var(--accent-gold); font-style: normal; }
+
+        /* PRINT ANSWERS */
+        .print-answers { display: none; }
+        .print-a-row { padding: 6px 0; border-bottom: 1px solid var(--border-light); break-inside: avoid; }
+        .print-a-q { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.4; }
+        .print-a-q strong { color: var(--accent-gold); }
+        .print-a-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-right: 4px; }
+        .print-a-answer { font-size: 0.88rem; color: var(--text-cream); line-height: 1.5; font-style: italic; }
+        .print-a-line { border-bottom: 1px solid var(--border-light); height: 20px; margin-top: 2px; }
+
+        /* BUTTONS */
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 6px; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; }
+        .btn-primary { background: var(--accent-wine); color: var(--text-cream); }
+        .btn-primary:hover { background: var(--accent-wine-hover); }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+        .btn-outline:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+        .btn-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+        .next-tab-wrap { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; }
+        .btn-next-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+        .btn-next-tab:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+        /* REINFORCEMENT */
+        .reinforcement { display: none; margin-top: 20px; padding: 16px 20px; background: var(--accent-olive-soft); border: 1px solid var(--accent-olive); border-radius: 8px; font-size: 0.9rem; color: var(--accent-olive); text-align: center; }
+        .reinforcement.visible { display: block; animation: fadeIn 0.4s ease; }
+        .reinforcement.lazy { background: var(--accent-wine-soft); border-color: var(--accent-wine); color: var(--text-muted); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* END CARD */
+        .end-card { background: var(--bg-warm); border: 1px solid var(--border); border-radius: 8px; padding: 40px 32px; text-align: center; margin-top: 40px; }
+        .end-card-icon { font-size: 2.2rem; margin-bottom: 14px; }
+        .end-card-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--text-cream); line-height: 1.3; }
+
+        /* FOOTER */
+        .page-footer { max-width: 900px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--border-light); text-align: center; font-size: 0.78rem; color: var(--text-muted); }
+
+        /* RESPONSIVE */
+        @media (min-width: 600px) { .vocab-grid { grid-template-columns: 1fr 1fr; } .lesson-title { font-size: 2.6rem; } }
+        @media (max-width: 599px) {
+            .lesson-hero { padding: 28px 20px 20px; }
+            .lesson-title { font-size: 1.7rem; margin-bottom: 8px; }
+            .lesson-desc { display: none; }
+            .lesson-content { padding: 0 16px 60px; }
+            .match-container, .remember-match-container { grid-template-columns: 1fr; }
+        }
+
+        /* ══════════════════════════════════════
+           PRINT / PDF
+           ══════════════════════════════════════ */
+        @media print {
+            @page { size: A4; margin: 12mm 14mm 12mm 14mm; }
+
+            :root {
+                --bg-dark: #ffffff; --bg-warm: #f8f6f2; --bg-card: #ffffff;
+                --text-cream: #1a1714; --text-muted: #5a5248; --text-light: #3a3530;
+                --accent-wine: #7a2535; --accent-gold: #8a6820;
+                --accent-olive: #4a5a38;
+                --border: #ccc8c0; --border-light: #ddd8d0;
+                --success: #2e6e42; --error: #8b2020;
+            }
+
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body { font-size: 8.5pt; line-height: 1.4; background: #fff; color: #1a1714; }
+
+            .tabs-nav, .btn-print, .btn-next-tab, .next-tab-wrap,
+            .btn-actions, .reinforcement, .speak-btn, .end-card,
+            .agree-options, .open-q-nav, #openQContainer, .q-dots,
+            .btn-primary, .btn-outline,
+            #fillSentences, #wordBank, .prep-list,
+            #agreeList textarea, #completeList textarea { display: none !important; }
+
+            .tab-panel { display: block !important; padding-top: 0 !important; }
+            .print-answers { display: block !important; }
+            .lesson-content { padding: 0 !important; }
+            .tab-panel + .tab-panel { border-top: none; margin-top: 22pt; padding-top: 0; }
+            .exercise { margin-top: 0; margin-bottom: 0; padding-top: 0; }
+            .exercise-header { margin-bottom: 5px; gap: 8px; }
+
+            header { break-inside: avoid; }
+            .page-header { padding: 6px 0 7px; border-bottom: 1.5pt solid #1a1714; margin-bottom: 8px; }
+            .logo { font-size: 10pt; }
+            .lesson-badge { font-size: 7pt; padding: 2px 7px; }
+
+            .lesson-hero { padding: 0 0 8px; }
+            .lesson-tag { font-size: 6.5pt; margin-bottom: 3px; }
+            .lesson-title { font-size: 14pt; margin-bottom: 4px; line-height: 1.15; }
+            .lesson-desc { font-size: 7.5pt; color: #5a5248; display: block !important; }
+            .lesson-timestamp { padding: 5px 10px; margin-top: 5px; background: #f8f6f2 !important; border: 0.5pt solid #ccc !important; border-radius: 3px; display: inline-flex !important; }
+            .timestamp-value { font-size: 9pt; }
+
+            .exercise-number { width: 18px; height: 18px; font-size: 7pt; background: #7a2535 !important; color: #fff !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+            .exercise-title { font-size: 10.5pt; line-height: 1.2; }
+            .exercise-instruction { font-size: 7.5pt; margin-bottom: 7px; padding-left: 26px; color: #5a5248; line-height: 1.4; }
+            .card { border: 0.5pt solid #ccc8c0 !important; border-radius: 3px; background: #fff !important; }
+
+            .print-a-row { padding: 5px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; break-inside: avoid; }
+            .print-a-q { font-size: 7.5pt !important; color: #5a5248 !important; margin-bottom: 3px !important; line-height: 1.4 !important; }
+            .print-a-num { font-size: 7pt !important; color: #7a2535 !important; font-weight: 700 !important; }
+            .print-a-answer { font-size: 8pt !important; color: #1a1714 !important; font-style: italic !important; line-height: 1.5 !important; }
+            .print-a-line { border-bottom: 0.5pt solid #ccc !important; height: 14px !important; margin-top: 2px !important; }
+
+            .vocab-grid { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 5px !important; }
+            .vocab-card { padding: 5px 8px !important; break-inside: avoid; }
+            .vocab-word { font-size: 8.5pt !important; }
+            .vocab-meta { margin-bottom: 2px !important; }
+            .vocab-transcription { font-size: 7pt !important; }
+            .vocab-pos { font-size: 6.5pt !important; }
+            .vocab-translation { font-size: 7pt !important; margin-bottom: 3px !important; padding-bottom: 3px !important; }
+            .vocab-example { font-size: 7pt !important; line-height: 1.3 !important; }
+
+            .match-container, .remember-match-container { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+            .match-column-title { font-size: 7pt !important; margin-bottom: 4px !important; }
+            .match-item { padding: 5px 9px !important; margin-bottom: 4px !important; font-size: 7.5pt !important; }
+            .match-label { width: 16px !important; height: 16px !important; font-size: 6.5pt !important; }
+
+            .transform-list { border: none !important; }
+            .transform-row { padding: 6px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; }
+            .transform-num { font-size: 7pt !important; margin-bottom: 2px !important; }
+            .transform-original { font-size: 7.5pt !important; margin-bottom: 4px !important; }
+            .text-input { border: none !important; border-bottom: 0.75pt solid #888 !important; border-radius: 0 !important; background: transparent !important; padding: 2px 0 !important; font-size: 7.5pt !important; height: 17px !important; }
+            .hint-reveal { display: none !important; }
+
+            .vocab-bank { padding: 5px 10px !important; gap: 5px !important; background: #f8f6f2 !important; margin-bottom: 8px !important; }
+            .vocab-bank-chip { font-size: 7pt !important; padding: 2px 8px !important; border: 0.5pt solid #bbb !important; background: #fff !important; }
+
+            .agree-list { gap: 5px !important; }
+            .agree-item { padding: 5px 8px !important; border: 0.5pt solid #ccc !important; border-radius: 3px !important; break-inside: avoid; }
+            .agree-num { font-size: 7pt !important; margin-bottom: 2px !important; }
+            .agree-statement { font-size: 7.5pt !important; margin-bottom: 3px !important; }
+            .open-q-textarea.sm { border: none !important; border-bottom: 0.75pt solid #888 !important; border-radius: 0 !important; background: transparent !important; min-height: 14px !important; padding: 2px 0 !important; font-size: 7.5pt !important; resize: none !important; }
+
+            .prep-row { padding: 6px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; font-size: 7.5pt !important; line-height: 1.6 !important; }
+            .prep-blank { border-bottom: 1pt solid #8a6820 !important; min-width: 50px !important; }
+            .prep-blank input { font-size: 7.5pt !important; width: 50px !important; color: transparent !important; }
+
+            .complete-list { border: none !important; }
+            .complete-row { padding: 6px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; }
+            .complete-num { font-size: 7pt !important; margin-bottom: 2px !important; }
+            .complete-prompt { font-size: 7.5pt !important; margin-bottom: 4px !important; }
+
+            .flip-grid { display: grid !important; grid-template-columns: repeat(5,1fr) !important; gap: 4px !important; margin-bottom: 8px !important; }
+            .flip-card { height: auto !important; perspective: none !important; }
+            .flip-card-inner { transform: none !important; position: static !important; }
+            .flip-front { position: static !important; transform: none !important; border-radius: 3px !important; padding: 4px 6px !important; border: 0.5pt solid #ccc !important; }
+            .flip-back { display: none !important; }
+            .flip-front-word { font-size: 7pt !important; }
+            .flip-front-ipa { font-size: 6pt !important; }
+            .flip-hint { display: none !important; }
+
+            .page-footer { padding: 6px 0 !important; font-size: 6.5pt !important; border-top: 0.5pt solid #ccc !important; margin-top: 10px !important; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="page-header">
+        <a href="#" class="logo">Maria Azbel <span>| English</span></a>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <span class="lesson-badge">#lifelist_vocab</span>
+            <button class="btn-print" onclick="preparePrint()">🖨 Print</button>
+        </div>
+    </div>
+</header>
+
+<div class="lesson-hero">
+    <div class="lesson-tag">Vocabulary-Based Lesson · Part 1 of 12</div>
+    <h1 class="lesson-title">Life List — <em>Vocabulary 1</em></h1>
+    <p class="lesson-desc">Ten words and phrases from the opening — dreams, bad habits, and the quiet fire behind a life list.</p>
+    <div class="lesson-timestamp">
+        <span class="timestamp-value">00:00:00 – 00:21:19</span>
+    </div>
+</div>
+
+<nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="vocab">0. Words</button>
+    <button class="tab-btn" data-tab="match">I. Match</button>
+    <button class="tab-btn" data-tab="openq">II. Questions</button>
+    <button class="tab-btn" data-tab="fill">III. Fill Blanks</button>
+    <button class="tab-btn" data-tab="transform">IV. Transform</button>
+    <button class="tab-btn" data-tab="agree">V. Agree or Disagree</button>
+    <button class="tab-btn" data-tab="prepositions">VI. Prepositions</button>
+    <button class="tab-btn" data-tab="complete">VII. Complete</button>
+    <button class="tab-btn" data-tab="remember">VIII. Do You Remember?</button>
+</nav>
+
+<main class="lesson-content">
+
+<!-- TAB 0: VOCABULARY -->
+<div class="tab-panel active" id="tab-vocab">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">0</div><h2 class="exercise-title">Vocabulary</h2></div>
+        <p class="exercise-instruction">Study the words. Click 🔊 to hear pronunciation.</p>
+        <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('match')">Next exercise →</button></div>
+</div>
+
+<!-- TAB I: MATCH SYNONYMS -->
+<div class="tab-panel" id="tab-match">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">I</div><h2 class="exercise-title">Match the Synonyms</h2></div>
+        <p class="exercise-instruction">Click a word on the left, then its synonym on the right.</p>
+        <div class="match-container">
+            <div><div class="match-column-title">Vocabulary</div><div id="matchLeft"></div></div>
+            <div><div class="match-column-title">Synonyms</div><div id="matchRight"></div></div>
+        </div>
+        <div class="btn-actions"><button class="btn btn-outline" onclick="resetMatch()">Reset</button></div>
+        <div class="reinforcement" id="match-reinforcement">✨ Perfect! All matched.</div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('openq')">Next exercise →</button></div>
+</div>
+
+<!-- TAB II: QUESTIONS -->
+<div class="tab-panel" id="tab-openq">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">II</div><h2 class="exercise-title">Answer the Questions</h2></div>
+        <p class="exercise-instruction">Answer in English. Use the active vocabulary whenever possible.</p>
+        <div id="openQContainer"></div>
+        <div class="print-answers" id="printQuestions" style="display:none;"></div>
+    </div>
+    <div class="next-tab-wrap" id="openq-next" style="display:none;"><button class="btn btn-next-tab" onclick="goToTab('fill')">Next exercise →</button></div>
+</div>
+
+<!-- TAB III: FILL IN THE BLANKS -->
+<div class="tab-panel" id="tab-fill">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">III</div><h2 class="exercise-title">Fill in the Blanks</h2></div>
+        <p class="exercise-instruction">Choose a word from the bank and click a blank to fill it.</p>
+        <div class="word-bank" id="wordBank"></div>
+        <div class="fill-sentences-wrap" id="fillSentences"></div>
+        <div class="print-answers" id="printFill" style="display:none;"></div>
+        <div class="btn-actions">
+            <button class="btn btn-primary" onclick="checkFill()">Check answers</button>
+            <button class="btn btn-outline" onclick="resetFill()">Reset</button>
+        </div>
+        <div class="reinforcement" id="fill-reinforcement"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('transform')">Next exercise →</button></div>
+</div>
+
+<!-- TAB IV: TRANSFORM -->
+<div class="tab-panel" id="tab-transform">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">IV</div><h2 class="exercise-title">Transform the Sentences</h2></div>
+        <p class="exercise-instruction">Rewrite each sentence using the active vocabulary. <em>Example: She's such a talented leader. → She's a born leader.</em></p>
+        <div class="vocab-bank" id="transformBank"></div>
+        <div class="card transform-list" id="transformList"></div>
+        <div class="print-answers" id="printTransform" style="display:none;"></div>
+        <div class="btn-actions">
+            <button class="btn btn-primary" onclick="checkTransform()">Check answers</button>
+            <button class="btn btn-outline" onclick="resetTransform()">Reset</button>
+        </div>
+        <div class="reinforcement" id="transform-reinforcement"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('agree')">Next exercise →</button></div>
+</div>
+
+<!-- TAB V: AGREE OR DISAGREE -->
+<div class="tab-panel" id="tab-agree">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">V</div><h2 class="exercise-title">Agree or Disagree?</h2></div>
+        <p class="exercise-instruction">Choose your position and explain your opinion. Use the vocabulary in your response!</p>
+        <div class="agree-list" id="agreeList"></div>
+        <div class="print-answers" id="printAgree" style="display:none;"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('prepositions')">Next exercise →</button></div>
+</div>
+
+<!-- TAB VI: PREPOSITIONS -->
+<div class="tab-panel" id="tab-prepositions">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VI</div><h2 class="exercise-title">Add the Correct Prepositions</h2></div>
+        <p class="exercise-instruction">Fill in the missing preposition(s). Some sentences have two blanks.</p>
+        <div class="card prep-list" id="prepList"></div>
+        <div class="print-answers" id="printPreps" style="display:none;"></div>
+        <div class="btn-actions">
+            <button class="btn btn-primary" onclick="checkPreps()">Check answers</button>
+            <button class="btn btn-outline" onclick="resetPreps()">Reset</button>
+        </div>
+        <div class="reinforcement" id="prep-reinforcement"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('complete')">Next exercise →</button></div>
+</div>
+
+<!-- TAB VII: COMPLETE -->
+<div class="tab-panel" id="tab-complete">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VII</div><h2 class="exercise-title">Complete the Sentences</h2></div>
+        <p class="exercise-instruction">Finish each sentence with your own ideas. <em>Example: Rickety things are… → Rickety things are charming and nostalgic.</em></p>
+        <div class="card complete-list" id="completeList"></div>
+        <div class="print-answers" id="printComplete" style="display:none;"></div>
+    </div>
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('remember')">Next exercise →</button></div>
+</div>
+
+<!-- TAB VIII: DO YOU REMEMBER -->
+<div class="tab-panel" id="tab-remember">
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VIII</div><h2 class="exercise-title">Do You Remember?</h2></div>
+        <p class="exercise-instruction">Try this a few days after completing the other exercises.</p>
+        <p class="flip-hint">👆 Click a card to reveal the translation and example</p>
+        <div class="flip-grid" id="rememberFlipGrid"></div>
+        <p class="exercise-instruction" style="margin-bottom:16px;">Match each definition to the right word.</p>
+        <div class="remember-match-container">
+            <div><div class="match-column-title">Definitions</div><div id="rememberLeft"></div></div>
+            <div><div class="match-column-title">Vocabulary</div><div id="rememberRight"></div></div>
+        </div>
+        <div class="btn-actions"><button class="btn btn-outline" onclick="resetRemember()">Reset</button></div>
+        <div class="reinforcement" id="remember-reinforcement">🏆 Outstanding! Everything remembered.</div>
+    </div>
+    <div class="end-card">
+        <div class="end-card-icon">🚀</div>
+        <div class="end-card-title">You're doing great! Keep going — learning new vocabulary means you're enhancing your fluency.</div>
+    </div>
+</div>
+
+</main>
+
+<footer class="page-footer">Maria Azbel | English © 2026 · Educational course inspired by <em>The Life List</em> (2025) · Not affiliated with Netflix. All rights reserved.</footer>
+
+<script>
+// ── TABS ──
+function goToTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`[data-tab="${name}"]`).classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => goToTab(btn.dataset.tab)));
+
+// ── VOICE ──
+let femaleVoice = null, currentBtn = null, currentUtterance = null;
+function loadVoices() {
+    const voices = window.speechSynthesis.getVoices(); if (!voices.length) return;
+    const preferred = ['Samantha','Google US English','Microsoft Aria Online','Microsoft Aria','Microsoft Jenny Online','Karen','Moira','Tessa'];
+    for (const name of preferred) { const v = voices.find(v => v.name.includes(name)); if (v) { femaleVoice = v; return; } }
+    femaleVoice = voices.find(v => v.lang === 'en-US') || null;
+}
+window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+function speak(text, btn) {
+    if (!femaleVoice) loadVoices();
+    if (currentUtterance) { window.speechSynthesis.cancel(); if (currentBtn) { currentBtn.textContent = '🔊'; currentBtn.classList.remove('playing'); } if (currentBtn === btn) { currentUtterance = null; currentBtn = null; return; } }
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.05; if (femaleVoice) u.voice = femaleVoice;
+    const done = () => { btn.textContent = '🔊'; btn.classList.remove('playing'); currentUtterance = null; currentBtn = null; };
+    u.onend = done; u.onerror = done; btn.textContent = '🔉'; btn.classList.add('playing'); currentUtterance = u; currentBtn = btn; window.speechSynthesis.speak(u);
+}
+
+// ── VOCAB DATA ──
+const VOCAB = [
+    { word: "To be overrated",       ipa: "/ˌoʊvərˈreɪtɪd/",   pos: "phrase",              ru: "быть переоценённым",              ex: "That show <b>is so overrated</b> — it's not even funny." },
+    { word: "To slouch",             ipa: "/slaʊtʃ/",            pos: "verb",                ru: "сутулиться",                      ex: "Don't <b>slouch</b>! Sit up straight." },
+    { word: "Mutual",                ipa: "/ˈmjuːtʃuəl/",        pos: "adjective",           ru: "взаимный, общий",                 ex: "We have <b>mutual</b> friends from university." },
+    { word: "To be rickety",         ipa: "/ˈrɪkɪti/",           pos: "phrase",              ru: "шаткий, ветхий",                  ex: "The old stairs were <b>rickety</b> and unsafe." },
+    { word: "To be pissed off",      ipa: "/pɪst ɒf/",           pos: "phrase · informal",   ru: "быть злым, раздражённым",         ex: "He was <b>pissed off</b> about the delay." },
+    { word: "To hold on to something", ipa: "/hoʊld ɒn tuː/",      pos: "phrase",              ru: "держаться за что-то, не отпускать", ex: "She still <b>holds on to</b> her childhood teddy bear." },
+    { word: "Aspirations",           ipa: "/ˌæspɪˈreɪʃənz/",    pos: "noun · plural",       ru: "стремления, амбиции",             ex: "He has big <b>aspirations</b> to become a lawyer." },
+    { word: "To be a born leader",   ipa: "/bɔːrn ˈliːdər/",    pos: "phrase",              ru: "быть прирождённым [лидером]",     ex: "She's <b>a born teacher</b> — so patient and clear." },
+    { word: "To check off",          ipa: "/tʃɛk ɒf/",           pos: "phrasal verb",        ru: "вычеркнуть (из списка)",          ex: "I <b>checked off</b> all the tasks for today." },
+    { word: "To screw around",       ipa: "/skruː əˈraʊnd/",     pos: "phrase · informal",   ru: "валять дурака",                   ex: "Stop <b>screwing around</b> and focus on your homework." },
+];
+document.getElementById('vocabGrid').innerHTML = VOCAB.map(v => `
+    <div class="card vocab-card">
+        <div class="vocab-top"><span class="vocab-word">${v.word}</span><button class="speak-btn" onclick="speak('${v.word.replace(/'/g,"\\'").replace(/\[.*?\]/g,'')}',this)">🔊</button></div>
+        <div class="vocab-meta"><span class="vocab-transcription">${v.ipa}</span><span class="vocab-pos">${v.pos}</span></div>
+        <div class="vocab-translation">${v.ru}</div>
+        <div class="vocab-example">${v.ex}</div>
+    </div>`).join('');
+
+// ── MATCH SYNONYMS ──
+const MATCH_PAIRS = [
+    { word: "To be overrated",       id: 1,  syn: "Not as good as people say" },
+    { word: "To slouch",             id: 2,  syn: "To sit or stand with bad posture" },
+    { word: "Mutual",                id: 3,  syn: "Shared between two or more" },
+    { word: "To be rickety",         id: 4,  syn: "Unstable, likely to break" },
+    { word: "To be pissed off",      id: 5,  syn: "To be very angry" },
+    { word: "To hold on to sth",     id: 6,  syn: "To keep emotionally" },
+    { word: "Aspirations",           id: 7,  syn: "Dreams / long-term goals" },
+    { word: "To be a born [leader]", id: 8,  syn: "To have a natural talent" },
+    { word: "To check off",          id: 9,  syn: "To mark a task as done" },
+    { word: "To screw around",       id: 10, syn: "To waste time doing nothing useful" },
+];
+const L_LABELS = "1 2 3 4 5 6 7 8 9 10".split(' ');
+const R_LABELS = "A B C D E F G H I J".split(' ');
+function shuffle(arr) { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const shuffledR = shuffle([...MATCH_PAIRS]);
+let selLeft = null, matchCount = 0;
+document.getElementById('matchLeft').innerHTML  = MATCH_PAIRS.map((p,i)  => `<div class="card match-item" data-id="${p.id}" data-side="L" onclick="doMatch(this,'L')"><div class="match-label">${L_LABELS[i]}</div><span class="match-text">${p.word}</span></div>`).join('');
+document.getElementById('matchRight').innerHTML = shuffledR.map((p,i)   => `<div class="card match-item" data-id="${p.id}" data-side="R" onclick="doMatch(this,'R')"><div class="match-label">${R_LABELS[i]}</div><span class="match-text">${p.syn}</span></div>`).join('');
+function doMatch(el, side) {
+    if (el.classList.contains('correct')) return;
+    if (side === 'L') { document.querySelectorAll('[data-side="L"]').forEach(e => e.classList.remove('selected')); selLeft = el; el.classList.add('selected'); }
+    else {
+        if (!selLeft) return;
+        if (selLeft.dataset.id === el.dataset.id) {
+            [selLeft, el].forEach(e => { e.classList.remove('selected'); e.classList.add('correct'); e.style.pointerEvents = 'none'; });
+            selLeft = null; matchCount++;
+            if (matchCount === MATCH_PAIRS.length) document.getElementById('match-reinforcement').classList.add('visible');
+        } else {
+            el.classList.add('wrong'); selLeft.classList.add('wrong');
+            const l = selLeft;
+            setTimeout(() => { l.classList.remove('selected','wrong'); el.classList.remove('wrong'); selLeft = null; }, 900);
+        }
+    }
+}
+function resetMatch() {
+    document.querySelectorAll('.match-item').forEach(el => { el.classList.remove('selected','correct','wrong'); el.style.pointerEvents=''; });
+    selLeft = null; matchCount = 0; document.getElementById('match-reinforcement').classList.remove('visible');
+}
+
+// ── OPEN QUESTIONS ──
+const QUESTIONS = [
+    "What's one thing you think is totally <strong>overrated</strong>?",
+    "Do you <strong>slouch</strong> when you sit at a desk?",
+    "Do you and your best friend have any <strong>mutual</strong> hobbies?",
+    "List 5 things that can be <strong>rickety</strong>.",
+    "What <strong>pisses you off</strong> more: traffic or slow Wi-Fi?",
+    "What's something you <strong>hold on to</strong> for sentimental reasons?",
+    "What are your current <strong>aspirations</strong>?",
+    "Who is <strong>a born leader</strong> you know?",
+    "How do you feel when you <strong>check off</strong> everything on your list?",
+    "Do you ever <strong>screw around</strong> at work?",
+];
+const qAnswers = new Array(QUESTIONS.length).fill(''); let currentQ = 0;
+function renderQ(idx) {
+    const isLast = idx === QUESTIONS.length - 1;
+    const dots = QUESTIONS.map((_,i) => `<div class="q-dot${i<idx?' done':i===idx?' current':''}"></div>`).join('');
+    document.getElementById('openQContainer').innerHTML = `
+        <div class="q-dots">${dots}</div>
+        <div class="card open-q-item">
+            <div class="open-q-num">Question ${idx+1} of ${QUESTIONS.length}</div>
+            <p class="open-q-text">${QUESTIONS[idx]}</p>
+            <textarea class="open-q-textarea" id="qta" placeholder="Your answer...">${qAnswers[idx]}</textarea>
+            <div class="open-q-nav">
+                ${idx>0?`<button class="btn btn-outline" onclick="qSave(${idx});renderQ(${idx-1})">← Back</button>`:''}
+                ${!isLast
+                    ?`<button class="btn btn-primary" onclick="qSave(${idx});renderQ(${idx+1})">Next →</button><button class="btn btn-outline" onclick="renderQ(${idx+1})">Skip</button>`
+                    :`<button class="btn btn-primary" onclick="qSave(${idx});qFinish(true)">Finish ✓</button><button class="btn btn-outline" onclick="qFinish(false)">Skip & Finish</button>`}
+            </div>
+        </div>`;
+    setTimeout(()=>{const ta=document.getElementById('qta');if(ta)ta.focus();},50);
+}
+function qSave(idx){const ta=document.getElementById('qta');if(ta)qAnswers[idx]=ta.value;}
+function qFinish(saved){
+    if(saved)qSave(currentQ);
+    const has=qAnswers.some(a=>a.trim().length>0);
+    document.getElementById('openQContainer').innerHTML=`
+        <div class="card open-q-item" style="text-align:center;padding:32px 24px;">
+            <div style="font-size:2rem;margin-bottom:12px;">${has?'🌟':'😴'}</div>
+            <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px;">
+                ${has?'Wonderful! Using new words in your own sentences is the fastest path to fluency.':"Not this time — the questions will be here when you're ready."}</p>
+            <button class="btn btn-outline" onclick="qRevise()" style="margin:0 auto;">← Revise answers</button>
+        </div>`;
+    document.getElementById('openq-next').style.display='flex';
+}
+function qRevise(){const l=qAnswers.reduce((x,a,i)=>a.trim()?i:x,0);currentQ=l;document.getElementById('openq-next').style.display='none';renderQ(currentQ);}
+renderQ(0);
+
+// ── FILL IN THE BLANKS ──
+const FILL_ROWS = [
+    { text: "We had ___ feelings about the decision.",                   answer: "mutual" },
+    { text: "Stop ___ and help me!",                                     answer: "screwing around" },
+    { text: "That movie was totally ___ — I don't get the hype.",        answer: "overrated" },
+    { text: "Don't ___ while walking. Stand tall!",                      answer: "slouch" },
+    { text: "I still ___ my first diary.",                               answer: "hold on to" },
+    { text: "The bridge looked old and ___.",                            answer: "rickety" },
+    { text: "I love ___ tasks from my planner.",                        answer: "checking off" },
+    { text: "I get ___ when people lie to me.",                         answer: "pissed off" },
+    { text: "His ___ include becoming a writer and traveling.",         answer: "aspirations" },
+    { text: "She's ___ — everyone listens to her.",                     answer: "a born leader" },
+];
+function shuffleArr(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const BANK_WORDS = shuffleArr(["mutual","screwing around","overrated","slouch","hold on to","rickety","checking off","pissed off","aspirations","a born leader"]);
+let selChip = null;
+function buildFill() {
+    document.getElementById('wordBank').innerHTML = BANK_WORDS.map(w => `<div class="word-chip" data-word="${w}" onclick="pickChip(this)">${w}</div>`).join('');
+    document.getElementById('fillSentences').innerHTML = FILL_ROWS.map((r,i) => {
+        const parts = r.text.split('___');
+        return `<div class="fill-sentence-row"><span class="sent-num">${i+1}.</span><span>${parts[0]}</span><span class="fill-blank" data-answer="${r.answer}" onclick="clickBlank(this)"></span><span>${parts[1]}</span></div>`;
+    }).join('');
+}
+buildFill();
+function pickChip(chip) {
+    if (chip.classList.contains('used')) return;
+    if (selChip) selChip.classList.remove('selected-chip');
+    if (selChip === chip) { selChip = null; return; }
+    selChip = chip; chip.classList.add('selected-chip');
+}
+function clickBlank(blank) {
+    if (blank.classList.contains('correct-blank')) return;
+    if (blank.dataset.current) {
+        const w = blank.dataset.current; blank.textContent=''; blank.classList.remove('filled','wrong-blank'); delete blank.dataset.current;
+        document.querySelectorAll('.word-chip').forEach(c=>{if(c.dataset.word===w)c.classList.remove('used');});
+    } else if (selChip) {
+        blank.textContent = selChip.dataset.word; blank.classList.add('filled'); blank.dataset.current = selChip.dataset.word;
+        selChip.classList.add('used'); selChip.classList.remove('selected-chip'); selChip = null;
+    }
+}
+function normStr(s) { return s.trim().toLowerCase().replace(/\s+/g,' '); }
+function checkFill() {
+    let ok=0, filled=0;
+    document.querySelectorAll('.fill-blank').forEach(b => {
+        if (!b.dataset.current) return; filled++;
+        b.classList.remove('correct-blank','wrong-blank');
+        if (normStr(b.dataset.current) === normStr(b.dataset.answer)) { b.classList.add('correct-blank'); ok++; }
+        else b.classList.add('wrong-blank');
+    });
+    if (!filled) return;
+    const el = document.getElementById('fill-reinforcement'); el.className = 'reinforcement';
+    if (ok === FILL_ROWS.length) { el.textContent = '🏆 All blanks filled correctly!'; }
+    else if (ok/FILL_ROWS.length >= 0.7) { el.textContent = `✨ ${ok} of ${filled} correct — great job!`; }
+    else { el.textContent = `💪 ${ok} of ${filled} — review the red ones.`; el.classList.add('lazy'); }
+    el.classList.add('visible');
+}
+function resetFill() {
+    document.querySelectorAll('.fill-blank').forEach(b=>{b.textContent='';b.classList.remove('filled','correct-blank','wrong-blank');delete b.dataset.current;});
+    document.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('used','selected-chip'));
+    selChip=null; document.getElementById('fill-reinforcement').className='reinforcement';
+}
+
+// ── TRANSFORM ──
+const TRANSFORM_VOCAB = ["overrated","to slouch","mutual","rickety","pissed off","to hold on to","aspirations","a born [leader]","to check off","to screw around"];
+document.getElementById('transformBank').innerHTML = TRANSFORM_VOCAB.map(w => `<span class="vocab-bank-chip">${w}</span>`).join('');
+
+const TRANSFORM = [
+    { original: "She wants to be an artist one day.",                   hint: "aspirations",  answer: "Her aspirations include being an artist." },
+    { original: "We both like the same movies.",                        hint: "mutual",        answer: "We have mutual interests." },
+    { original: "I finished my to-do list.",                           hint: "check",         answer: "I checked off everything on my list." },
+    { original: "They wasted time instead of working.",                 hint: "screw",         answer: "They were screwing around instead of working." },
+    { original: "That building isn't very stable.",                    hint: "rickety",       answer: "That building is really rickety." },
+    { original: "I think that restaurant is popular, but not great.",  hint: "overrated",     answer: "That place is totally overrated." },
+    { original: "She was very annoyed about the noise.",                hint: "pissed",        answer: "She was pissed off about the noise." },
+    { original: "He kept his old guitar even though he doesn't play.", hint: "hold on",       answer: "He holds on to his old guitar." },
+    { original: "He sits with bad posture all the time.",              hint: "slouch",        answer: "He always slouches." },
+    { original: "He's naturally good at teaching.",                    hint: "born",          answer: "He's a born teacher." },
+];
+document.getElementById('transformList').innerHTML = TRANSFORM.map((t,i) => `
+    <div class="transform-row">
+        <div class="transform-num">Sentence ${i+1}</div>
+        <div class="transform-original">${t.original}</div>
+        <input type="text" class="text-input" id="tr${i}" placeholder="Your transformation…" />
+        <div class="hint-reveal" id="th${i}">✓ ${t.answer}</div>
+    </div>`).join('');
+function checkTransform() {
+    let ok=0, filled=0;
+    TRANSFORM.forEach((t,i) => {
+        const inp = document.getElementById('tr'+i); const val = inp.value.trim().toLowerCase(); if (!val) return; filled++;
+        inp.classList.remove('correct-i','wrong-i');
+        if (val.includes(t.hint.toLowerCase())) { inp.classList.add('correct-i'); ok++; }
+        else { inp.classList.add('wrong-i'); document.getElementById('th'+i).classList.add('show'); }
+    });
+    if (!filled) return;
+    const el = document.getElementById('transform-reinforcement'); el.className = 'reinforcement';
+    if (ok === TRANSFORM.length) { el.textContent = '🏆 Perfect transformations!'; }
+    else if (ok/filled >= 0.7) { el.textContent = `✨ ${ok} of ${filled} — well done!`; }
+    else { el.textContent = `💪 ${ok} of ${filled} — check the suggested answers.`; el.classList.add('lazy'); }
+    el.classList.add('visible');
+}
+function resetTransform() {
+    TRANSFORM.forEach((_,i) => { const inp=document.getElementById('tr'+i); inp.value=''; inp.classList.remove('correct-i','wrong-i'); document.getElementById('th'+i).classList.remove('show'); });
+    document.getElementById('transform-reinforcement').className='reinforcement';
+}
+
+// ── AGREE OR DISAGREE ──
+const AGREE_ITEMS = [
+    { statement: "Most popular shows <b>are overrated</b>." },
+    { statement: "<b>Slouching</b> should be corrected in school." },
+    { statement: "<b>Mutual</b> hobbies are the key to strong friendships." },
+    { statement: "<b>Rickety</b> old things are charming and nostalgic." },
+    { statement: "It's okay to <b>get pissed off</b> sometimes." },
+    { statement: "It's okay <b>to hold on to</b> emotional objects." },
+    { statement: "<b>Aspirations</b> change over time." },
+    { statement: "Some people are truly <b>born leaders</b>." },
+    { statement: "<b>Checking off</b> tasks is motivating." },
+    { statement: "Everyone <b>screws around</b> at work sometimes." },
+];
+document.getElementById('agreeList').innerHTML = AGREE_ITEMS.map((a,i) => `
+    <div class="card agree-item">
+        <div class="agree-num">Statement ${i+1}</div>
+        <p class="agree-statement">${a.statement}</p>
+        <div class="agree-options">
+            <button class="agree-opt-btn" onclick="chooseAgree(this)">👍 Agree</button>
+            <button class="agree-opt-btn" onclick="chooseAgree(this)">👎 Disagree</button>
+        </div>
+        <textarea class="open-q-textarea sm" placeholder="Explain your opinion…"></textarea>
+    </div>`).join('');
+function chooseAgree(btn) {
+    btn.closest('.agree-item').querySelectorAll('.agree-opt-btn').forEach(b => b.classList.remove('chosen'));
+    btn.classList.add('chosen');
+}
+
+// ── PREPOSITIONS ──
+const PREPS = [
+    { text: "That book is so overrated ___ my opinion.",                answers: ["in"] },
+    { text: "He got pissed ___ when they canceled the meeting.",        answers: ["off"] },
+    { text: "She holds ___ ___ her old letters.",                       answers: ["on","to"] },
+    { text: "I checked ___ everything on my list.",                     answers: ["off"] },
+    { text: "They were screwing ___ during the lesson.",                answers: ["around"] },
+];
+document.getElementById('prepList').innerHTML = PREPS.map((p,i) => {
+    const parts = p.text.split('___');
+    let inner = `<span class="prep-num">${i+1}.</span>`;
+    parts.forEach((part,j) => {
+        inner += `<span>${part}</span>`;
+        if (j < parts.length-1) inner += `<span class="prep-blank" data-row="${i}" data-slot="${j}"><input type="text" placeholder="?" data-row="${i}" data-slot="${j}" /></span>`;
+    });
+    return `<div class="prep-row">${inner}</div>`;
+}).join('');
+function checkPreps() {
+    let ok=0, total=0;
+    PREPS.forEach((p,i) => {
+        document.querySelectorAll(`input[data-row="${i}"]`).forEach((inp,j) => {
+            const val=inp.value.trim().toLowerCase(); if(!val)return; total++;
+            const wrap=inp.closest('.prep-blank'); wrap.classList.remove('correct-p','wrong-p');
+            if(val===(p.answers[j]||'').toLowerCase()){wrap.classList.add('correct-p');ok++;}else wrap.classList.add('wrong-p');
+        });
+    });
+    if(!total)return;
+    const el=document.getElementById('prep-reinforcement'); el.className='reinforcement';
+    if(ok===total){el.textContent='🏆 All prepositions correct!';}
+    else if(ok/total>=0.7){el.textContent=`✨ ${ok} of ${total} correct — well done!`;}
+    else{el.textContent=`💪 ${ok} of ${total} — review the incorrect ones.`;el.classList.add('lazy');}
+    el.classList.add('visible');
+}
+function resetPreps() {
+    document.querySelectorAll('.prep-blank input').forEach(i=>{i.value='';});
+    document.querySelectorAll('.prep-blank').forEach(b=>b.classList.remove('correct-p','wrong-p'));
+    document.getElementById('prep-reinforcement').className='reinforcement';
+}
+
+// ── COMPLETE SENTENCES ──
+const COMPLETE = [
+    { prompt: "One thing I find <b>overrated</b> is…" },
+    { prompt: "I tend to <b>slouch</b> when…" },
+    { prompt: "I have a <b>mutual</b> interest in…" },
+    { prompt: "I felt nervous sitting on a <b>rickety</b>…" },
+    { prompt: "I get <b>pissed off</b> when…" },
+    { prompt: "I still <b>hold on to</b>…" },
+    { prompt: "One of my <b>aspirations</b> is…" },
+    { prompt: "I think I'm a <b>born</b>…" },
+    { prompt: "It feels great <b>to check off</b>…" },
+    { prompt: "I <b>screw around</b> when I…" },
+];
+document.getElementById('completeList').innerHTML = COMPLETE.map((c,i) => `
+    <div class="complete-row">
+        <div class="complete-num">Sentence ${i+1}</div>
+        <div class="complete-prompt">${c.prompt}</div>
+        <textarea class="open-q-textarea sm" id="ct${i}" placeholder="Complete the sentence…"></textarea>
+    </div>`).join('');
+
+// ── DO YOU REMEMBER — flip cards ──
+document.getElementById('rememberFlipGrid').innerHTML = VOCAB.map(v => `
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+            <div class="flip-front">
+                <div class="flip-front-word">${v.word}</div>
+                <div class="flip-front-ipa">${v.ipa}</div>
+            </div>
+            <div class="flip-back">
+                <div class="flip-back-ru">${v.ru}</div>
+                <div class="flip-back-ex">${v.ex}</div>
+            </div>
+        </div>
+    </div>`).join('');
+
+// ── DO YOU REMEMBER — match definitions ──
+const REMEMBER_PAIRS = [
+    { def: "A dream or long-term goal",                    id: 1,  word: "Aspiration" },
+    { def: "Unsafe, likely to break",                      id: 2,  word: "To be rickety" },
+    { def: "Shared between two or more people",            id: 3,  word: "Mutual" },
+    { def: "To remain emotionally attached to an object",  id: 4,  word: "To hold on to something" },
+    { def: "To be naturally talented at something",        id: 5,  word: "To be a born [leader]" },
+    { def: "To remove a completed task from a list",       id: 6,  word: "To check off" },
+    { def: "To be annoyed or very angry",                  id: 7,  word: "To be pissed off" },
+    { def: "To sit or stand with bad posture",             id: 8,  word: "To slouch" },
+    { def: "Not as good as people say",                    id: 9,  word: "To be overrated" },
+    { def: "To spend time doing nothing useful",           id: 10, word: "To screw around" },
+];
+const RL_LABELS = "1 2 3 4 5 6 7 8 9 10".split(' ');
+const RR_LABELS = "A B C D E F G H I J".split(' ');
+const shuffledRR = shuffle([...REMEMBER_PAIRS]);
+let rSelLeft=null, rMatchCount=0;
+document.getElementById('rememberLeft').innerHTML  = REMEMBER_PAIRS.map((p,i) => `<div class="card match-item" data-id="${p.id}" data-side="RL" onclick="doRemember(this,'RL')"><div class="match-label">${RL_LABELS[i]}</div><span class="match-text">${p.def}</span></div>`).join('');
+document.getElementById('rememberRight').innerHTML = shuffledRR.map((p,i)      => `<div class="card match-item" data-id="${p.id}" data-side="RR" onclick="doRemember(this,'RR')"><div class="match-label">${RR_LABELS[i]}</div><span class="match-text">${p.word}</span></div>`).join('');
+function doRemember(el, side) {
+    if (el.classList.contains('correct')) return;
+    if (side==='RL') { document.querySelectorAll('[data-side="RL"]').forEach(e=>e.classList.remove('selected')); rSelLeft=el; el.classList.add('selected'); }
+    else {
+        if (!rSelLeft) return;
+        if (rSelLeft.dataset.id===el.dataset.id) {
+            [rSelLeft,el].forEach(e=>{e.classList.remove('selected');e.classList.add('correct');e.style.pointerEvents='none';});
+            rSelLeft=null; rMatchCount++;
+            if(rMatchCount===REMEMBER_PAIRS.length) document.getElementById('remember-reinforcement').classList.add('visible');
+        } else {
+            el.classList.add('wrong'); rSelLeft.classList.add('wrong');
+            const l=rSelLeft; setTimeout(()=>{l.classList.remove('selected','wrong');el.classList.remove('wrong');rSelLeft=null;},900);
+        }
+    }
+}
+function resetRemember() {
+    document.querySelectorAll('[data-side="RL"],[data-side="RR"]').forEach(el=>{el.classList.remove('selected','correct','wrong');el.style.pointerEvents='';});
+    rSelLeft=null; rMatchCount=0; document.getElementById('remember-reinforcement').classList.remove('visible');
+}
+
+// ══════════════════════════════════════
+// PREPARE PRINT
+// ══════════════════════════════════════
+function preparePrint() {
+    // 0. Save current open question
+    const liveQta = document.getElementById('qta');
+    if (liveQta) qAnswers[currentQ] = liveQta.value;
+
+    // 1. Questions
+    document.getElementById('printQuestions').innerHTML = QUESTIONS.map((q, i) => {
+        const ans = qAnswers[i] ? qAnswers[i].trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${q}</div>
+            ${ans ? `<div class="print-a-answer">${ans}</div>` : '<div class="print-a-line"></div><div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    // 2. Fill Blanks
+    const blanks = document.querySelectorAll('.fill-blank');
+    document.getElementById('printFill').innerHTML = FILL_ROWS.map((r, i) => {
+        const blank = blanks[i];
+        const ans = blank ? (blank.dataset.current || '') : '';
+        const isOk = blank && blank.classList.contains('correct-blank');
+        const isErr = blank && blank.classList.contains('wrong-blank');
+        const color = isOk ? '#2e6e42' : isErr ? '#8b2020' : 'inherit';
+        const mark = isOk ? ' ✓' : isErr ? ' ✗' : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${r.text.replace('___', ans ? `<u style="color:${color}">${ans}${mark}</u>` : '<u style="color:#aaa">________</u>')}</div>
+        </div>`;
+    }).join('');
+
+    // 3. Transform
+    document.getElementById('printTransform').innerHTML = TRANSFORM.map((t, i) => {
+        const inp = document.getElementById('tr'+i);
+        const ans = inp ? inp.value.trim() : '';
+        const isOk = inp && inp.classList.contains('correct-i');
+        const isErr = inp && inp.classList.contains('wrong-i');
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${t.original}</div>
+            ${ans ? `<div class="print-a-answer" style="color:${isOk?'#2e6e42':isErr?'#8b2020':'inherit'}">${ans}${isOk?' ✓':isErr?' ✗':''}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    // 4. Agree/Disagree
+    const agreeItems = document.querySelectorAll('.agree-item');
+    document.getElementById('printAgree').innerHTML = AGREE_ITEMS.map((a, i) => {
+        const item = agreeItems[i];
+        const chosen = item ? item.querySelector('.agree-opt-btn.chosen') : null;
+        const ta = item ? item.querySelector('textarea') : null;
+        const verdict = chosen ? chosen.textContent.trim() : '';
+        const ans = ta ? ta.value.trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${a.statement}</div>
+            ${verdict ? `<div class="print-a-answer" style="font-style:normal;font-weight:600;margin-bottom:2px;">${verdict}</div>` : ''}
+            ${ans ? `<div class="print-a-answer">${ans}</div>` : (!verdict ? '<div class="print-a-line"></div>' : '')}
+        </div>`;
+    }).join('');
+
+    // 5. Prepositions
+    document.getElementById('printPreps').innerHTML = PREPS.map((p, i) => {
+        const inputs = document.querySelectorAll(`input[data-row="${i}"]`);
+        let sentence = p.text;
+        inputs.forEach(inp => {
+            const val = inp.value.trim();
+            const wrap = inp.closest('.prep-blank');
+            const isOk  = wrap && wrap.classList.contains('correct-p');
+            const isErr = wrap && wrap.classList.contains('wrong-p');
+            const color = isOk ? '#2e6e42' : isErr ? '#8b2020' : 'inherit';
+            sentence = sentence.replace('___', val ? `<u style="color:${color}">${val}</u>` : '<u style="color:#aaa">____</u>');
+        });
+        return `<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">${i+1}.</span>${sentence}</div></div>`;
+    }).join('');
+
+    // 6. Complete sentences
+    const completeRows = document.querySelectorAll('.complete-row');
+    document.getElementById('printComplete').innerHTML = COMPLETE.map((c, i) => {
+        const ta = document.getElementById('ct'+i);
+        const ans = ta ? ta.value.trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${c.prompt}</div>
+            ${ans ? `<div class="print-a-answer">${ans}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    window.print();
+}
+</script>
+</body>
+</html>
